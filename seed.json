@@ -1,0 +1,466 @@
+{
+ "tournaments": {
+  "mls-sprint-2027": {
+   "boot": null,
+   "dates": "19 Feb – 8 May 2027, then playoffs and MLS Cup on Memorial Day Weekend",
+   "format": "14 matches per club: every conference opponent once (7 home, 7 away). Top 8 per conference reach single-elimination playoffs.",
+   "host": "United States and Canada",
+   "name": "MLS Sprint Season 2027",
+   "probNote": "Estimates built from each club’s 2026 regular-season points per game, split by home and away form. They are not betting odds; real odds weren’t published for these matches yet.",
+   "qual": "All 30 MLS clubs play. Top 8 per conference qualify for the playoffs.",
+   "start": 1803085200000,
+   "teams": "30 clubs in two conferences of 15",
+   "winner": null
+  }
+ },
+ "fixtures": {
+  "mls27-001": {
+   "as": null,
+   "away": "FC Cincinnati",
+   "g": null,
+   "home": "Inter Miami CF",
+   "hs": null,
+   "ko": 1803085200000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 16,
+    "d": 20,
+    "h": 64
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-002": {
+   "as": null,
+   "away": "Chicago Fire FC",
+   "g": null,
+   "home": "Philadelphia Union",
+   "hs": null,
+   "ko": 1803146400000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 32,
+    "d": 25,
+    "h": 43
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-003": {
+   "as": null,
+   "away": "New York City FC",
+   "g": null,
+   "home": "Nashville SC",
+   "hs": null,
+   "ko": 1803153600000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 3,
+    "d": 14,
+    "h": 83
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-004": {
+   "as": null,
+   "away": "San Jose Earthquakes",
+   "g": null,
+   "home": "Portland Timbers",
+   "hs": null,
+   "ko": 1803160800000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 31,
+    "d": 25,
+    "h": 44
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-005": {
+   "as": null,
+   "away": "Colorado Rapids",
+   "g": null,
+   "home": "Vancouver Whitecaps",
+   "hs": null,
+   "ko": 1803168000000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 5,
+    "d": 17,
+    "h": 78
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-006": {
+   "as": null,
+   "away": "New England Revolution",
+   "g": null,
+   "home": "Orlando City SC",
+   "hs": null,
+   "ko": 1803168000000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 28,
+    "d": 25,
+    "h": 47
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-007": {
+   "as": null,
+   "away": "Toronto FC",
+   "g": null,
+   "home": "Atlanta United FC",
+   "hs": null,
+   "ko": 1803168000000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 32,
+    "d": 25,
+    "h": 43
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-008": {
+   "as": null,
+   "away": "Sporting Kansas City",
+   "g": null,
+   "home": "Houston Dynamo FC",
+   "hs": null,
+   "ko": 1803171600000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 9,
+    "d": 18,
+    "h": 73
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-009": {
+   "as": null,
+   "away": "FC Dallas",
+   "g": null,
+   "home": "Austin FC",
+   "hs": null,
+   "ko": 1803171600000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 57,
+    "d": 22,
+    "h": 21
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-010": {
+   "as": null,
+   "away": "St. Louis CITY SC",
+   "g": null,
+   "home": "LA Galaxy",
+   "hs": null,
+   "ko": 1803178800000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 34,
+    "d": 26,
+    "h": 40
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-011": {
+   "as": null,
+   "away": "Red Bull New York",
+   "g": null,
+   "home": "D.C. United",
+   "hs": null,
+   "ko": 1803232800000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 36,
+    "d": 27,
+    "h": 37
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-012": {
+   "as": null,
+   "away": "CF Montréal",
+   "g": null,
+   "home": "Charlotte FC",
+   "hs": null,
+   "ko": 1803240000000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 4,
+    "d": 16,
+    "h": 80
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-013": {
+   "as": null,
+   "away": "Real Salt Lake",
+   "g": null,
+   "home": "Seattle Sounders FC",
+   "hs": null,
+   "ko": 1803247200000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 17,
+    "d": 21,
+    "h": 62
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-014": {
+   "as": null,
+   "away": "San Diego FC",
+   "g": null,
+   "home": "LAFC",
+   "hs": null,
+   "ko": 1803254400000,
+   "md": "Opening weekend",
+   "p": {
+    "a": 14,
+    "d": 21,
+    "h": 65
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-015": {
+   "as": null,
+   "away": "Philadelphia Union",
+   "g": null,
+   "home": "Columbus Crew",
+   "hs": null,
+   "ko": 1803751200000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 26,
+    "d": 24,
+    "h": 50
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-016": {
+   "as": null,
+   "away": "Nashville SC",
+   "g": null,
+   "home": "Red Bull New York",
+   "hs": null,
+   "ko": 1803754800000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 60,
+    "d": 21,
+    "h": 19
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-017": {
+   "as": null,
+   "away": "D.C. United",
+   "g": null,
+   "home": "New England Revolution",
+   "hs": null,
+   "ko": 1803754800000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 6,
+    "d": 17,
+    "h": 77
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-018": {
+   "as": null,
+   "away": "Orlando City SC",
+   "g": null,
+   "home": "Chicago Fire FC",
+   "hs": null,
+   "ko": 1803758400000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 14,
+    "d": 20,
+    "h": 66
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-019": {
+   "as": null,
+   "away": "CF Montréal",
+   "g": null,
+   "home": "Toronto FC",
+   "hs": null,
+   "ko": 1803758400000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 12,
+    "d": 20,
+    "h": 68
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-020": {
+   "as": null,
+   "away": "New York City FC",
+   "g": null,
+   "home": "FC Cincinnati",
+   "hs": null,
+   "ko": 1803758400000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 22,
+    "d": 23,
+    "h": 55
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-021": {
+   "as": null,
+   "away": "LA Galaxy",
+   "g": null,
+   "home": "Colorado Rapids",
+   "hs": null,
+   "ko": 1803762000000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 18,
+    "d": 22,
+    "h": 60
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-022": {
+   "as": null,
+   "away": "Austin FC",
+   "g": null,
+   "home": "St. Louis CITY SC",
+   "hs": null,
+   "ko": 1803762000000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 11,
+    "d": 19,
+    "h": 70
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-023": {
+   "as": null,
+   "away": "Vancouver Whitecaps",
+   "g": null,
+   "home": "Sporting Kansas City",
+   "hs": null,
+   "ko": 1803762000000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 71,
+    "d": 19,
+    "h": 10
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-024": {
+   "as": null,
+   "away": "Inter Miami CF",
+   "g": null,
+   "home": "Atlanta United FC",
+   "hs": null,
+   "ko": 1803769200000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 67,
+    "d": 20,
+    "h": 13
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-025": {
+   "as": null,
+   "away": "Houston Dynamo FC",
+   "g": null,
+   "home": "San Jose Earthquakes",
+   "hs": null,
+   "ko": 1803776400000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 28,
+    "d": 24,
+    "h": 48
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-026": {
+   "as": null,
+   "away": "Portland Timbers",
+   "g": null,
+   "home": "FC Dallas",
+   "hs": null,
+   "ko": 1803776400000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 12,
+    "d": 19,
+    "h": 69
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-027": {
+   "as": null,
+   "away": "Real Salt Lake",
+   "g": null,
+   "home": "San Diego FC",
+   "hs": null,
+   "ko": 1803783600000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 26,
+    "d": 23,
+    "h": 51
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  },
+  "mls27-028": {
+   "as": null,
+   "away": "Seattle Sounders FC",
+   "g": null,
+   "home": "Minnesota United FC",
+   "hs": null,
+   "ko": 1803844800000,
+   "md": "Feb 27–28",
+   "p": {
+    "a": 30,
+    "d": 25,
+    "h": 45
+   },
+   "r": null,
+   "tid": "mls-sprint-2027"
+  }
+ }
+}
