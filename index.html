@@ -101,6 +101,8 @@ th:first-child,td:first-child,td.l,th.l{text-align:left}th{color:var(--mu);font-
 .tmc.sel{color:var(--tx)}
 .wp{background:none;border:0;color:var(--mu)}.wp b{background:#555;color:#fff;border-radius:99px;padding:1px 7px;margin-right:4px}
 </style>
+<style>.fm{content-visibility:auto;contain-intrinsic-size:auto 250px}.cd i,.cd span{animation:none}.cd span{background:none;color:var(--ac)}.cd{box-shadow:none}
+.spin{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid var(--mu);border-top-color:transparent;border-radius:50%;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
 <header><div class="bar"><div class="logo">Football<i>Wire</i></div>
@@ -263,7 +265,7 @@ P.mine=function(){
  h+=tCard(t);
  h+='<div class="card"><div class="stats"><span><b>'+made+'</b> / '+all.length+' picked</span><span><b>'+pts+'</b> pts earned</span></div><div class="prog"><i style="width:'+(all.length?Math.round(made/all.length*100):0)+'%"></i></div><p class="mu" style="margin:8px 0 0">Tap a team to pick a winner, or set equal scores for a draw. Use + and − to predict the exact score. Press Save prediction to keep a pick. Correct result 3 pts, exact score +5.</p>'+(t.probNote?'<p class="mu" style="margin:6px 0 0">Win probabilities: '+esc(t.probNote)+'</p>':'')+'</div>';
  if(mds.length)h+='<div class="chips">'+['all'].concat(mds).map(function(m){return '<button data-act="chip" data-k="md" data-v="'+esc(m)+'" class="'+((F.md||'all')===m?'sel':'')+'">'+(m==='all'?'All matchdays':esc(m))+'</button>'}).join('')+'</div>';
-  h+=list.length?dayGroups(list,mp,now):'<div class="empty">'+(all.length?'No matches match these filters.':'No verified fixtures for this tournament yet.')+'</div>';
+  var lim=F.lim||12;h+=list.length?dayGroups(list.slice(0,lim),mp,now)+(list.length>lim?'<button class="btn big" data-act="more" style="width:100%"><span class="spin"></span>Loading more matches</button>':''):'<div class="empty">'+(all.length?'No matches match these filters.':'No verified fixtures for this tournament yet.')+'</div>';
  if(admin)h+=ownerTools();return h}
 function ownerTools(){return'<h2 style="margin-top:22px">Owner tools</h2><div class="card"><h3>Add a verified fixture</h3><div class="row"><select id="af-t">'+tours.map(function(t){return'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join('')+'</select><input id="af-h" placeholder="Home team"><input id="af-a" placeholder="Away team"><input id="af-m" placeholder="Matchday label" size="12"><input id="af-g" placeholder="Group (optional)" size="8"><input id="af-r" placeholder="Round (optional)" size="14"><input id="af-k" type="datetime-local"><button class="pri" data-act="addfx">Add fixture</button></div></div><div class="card"><h3>Starter data</h3><button class="pri" data-act="seed">Load MLS Sprint Season 2027 starter data</button><p class="mu" style="margin:8px 0 0">Adds any of the 210 matches that are missing. Saved results are kept.</p></div>'}
 P.mineOld=function(){
@@ -300,6 +302,7 @@ P.leaders=function(){
 P.profile=function(){
  var c=calc(uid),mp=mypred();
  return '<h2>'+esc(names[uid]||"My profile")+'</h2><div class="grid"><div class="card"><h3>Points</h3><div class="sc" style="text-align:left;font-size:32px">'+c.pts+'</div></div><div class="card"><h3>Accuracy</h3><div class="sc" style="text-align:left;font-size:32px">'+(c.acc==null?"—":c.acc+"%")+'</div></div><div class="card"><h3>Correct / scored</h3><div class="sc" style="text-align:left;font-size:32px">'+c.ok+' / '+c.n+'</div></div><div class="card"><h3>Exact scores</h3><div class="sc" style="text-align:left;font-size:32px">'+c.ex+'</div></div><div class="card"><h3>Predictions made</h3><div class="sc" style="text-align:left;font-size:32px">'+Object.keys(mp.m||{}).length+'</div></div></div>'}
+function paint(b,id){var f=fixes.find(function(x){return x.id===id}),c=b.closest(".fm");if(!f||!c)return render();c.outerHTML=view==="home"||(admin&&F.om==="1")?rc(f):pc(f,(mypred().m||{})[id],Date.now());flash=null;$("#app").__h=null;tick()}
 function render(){
  $("#nav").innerHTML=PAGES.map(function(p){return '<a href="#'+p[0]+'" class="'+(view===p[0]?"on":"")+'">'+p[1]+'</a>'}).join("");
  var a=$("#app");
@@ -314,6 +317,7 @@ document.addEventListener("pointerup",function(){setTimeout(release,0)},true);
 document.addEventListener("pointercancel",release,true);
 document.addEventListener("focusout",function(){setTimeout(release,0)});
 window.addEventListener("error",function(e){toast("Error: "+e.message)});
+window.addEventListener("scroll",function(){var m=document.querySelector('[data-act="more"]');if(m&&m.getBoundingClientRect().top<window.innerHeight+200)m.click()},{passive:true});
 function route(){var h=location.hash.slice(1);if(h==="tournaments"||h==="predict")h="mine";view=P[h]?h:"home";render()}
 window.addEventListener("hashchange",route);
 function num(v){v=String(v).trim();return v===""||isNaN(v)?null:Math.max(0,Math.floor(+v))}
@@ -329,8 +333,9 @@ document.addEventListener("click",function(e){
  if(a==="gsignin"){window.FW.signIn().catch(function(e){toast("Sign-in didn\u2019t finish: "+(e&&e.code?e.code.replace("auth/",""):"try again"))});return}
  if(a==="gsignout"){window.FW.signOut();return}
  if(a==="seed"){fetch("seed.json").then(function(r){return r.json()}).then(function(s){var jobs=[];Object.keys(s.tournaments).filter(function(k){return !dbT[k]}).forEach(function(k){jobs.push(db.doc("tournaments/"+k).set(s.tournaments[k]))});Object.keys(s.fixtures).filter(function(k){return !dbF[k]}).forEach(function(k){jobs.push(db.doc("fixtures/"+k).set(s.fixtures[k]))});return Promise.all(jobs)}).then(function(){toast("Starter data loaded")}).catch(function(){toast("Couldn\u2019t load starter data. Check your database rules.")});return}
- if(a==="chip"){F[b.dataset.k]=b.dataset.v;render();return}
- if(a==="pstep"){var f2=fixes.find(function(x){return x.id===id});if(!f2||f2.ko<=Date.now())return;var k2="p"+id,m2=(mypred().m||{})[id]||{},dq=draft[k2]||{h:m2.h==null?null:m2.h,a:m2.a==null?null:m2.a},ph=dq.h==null?0:dq.h,pa=dq.a==null?0:dq.a,pd=+b.dataset.d;if(b.dataset.s==="h")ph=Math.max(0,Math.min(20,ph+pd));else pa=Math.max(0,Math.min(20,pa+pd));draft[k2]={h:ph,a:pa};flash={id:id,s:b.dataset.s,d:pd};render();return}
+ if(a==="more"){F.lim=(F.lim||12)+12;render();return}
+ if(a==="chip"){F[b.dataset.k]=b.dataset.v;F.lim=12;render();return}
+ if(a==="pstep"){var f2=fixes.find(function(x){return x.id===id});if(!f2||f2.ko<=Date.now())return;var k2="p"+id,m2=(mypred().m||{})[id]||{},dq=draft[k2]||{h:m2.h==null?null:m2.h,a:m2.a==null?null:m2.a},ph=dq.h==null?0:dq.h,pa=dq.a==null?0:dq.a,pd=+b.dataset.d;if(b.dataset.s==="h")ph=Math.max(0,Math.min(20,ph+pd));else pa=Math.max(0,Math.min(20,pa+pd));draft[k2]={h:ph,a:pa};flash={id:id,s:b.dataset.s,d:pd};paint(b,id);return}
  if(a==="pcancel"){delete draft["p"+id];render();return}
  if(a==="psave"){var dq2=draft["p"+id],f3=fixes.find(function(x){return x.id===id});if(!dq2||!f3)return;if(!me.id){showPopup(true);return}if(f3.ko<=Date.now())return alert("Kickoff has passed. This pick is locked.");var p3=JSON.parse(JSON.stringify(mypred()));p3.m=p3.m||{};delete p3.m["undefined"];var oo=dq2.o||(dq2.h!=null?oc(dq2.h,dq2.a):null);if(oo)p3.m[id]={o:oo,h:dq2.h==null?null:dq2.h,a:dq2.a==null?null:dq2.a};else delete p3.m[id];delete draft["p"+id];pushPred(p3);toast("Prediction saved");render();return}
  if(a==="pick"||a==="step"||a==="clr"){
@@ -339,7 +344,7 @@ document.addEventListener("click",function(e){
   var sv=(mypred().m||{})[id]||{},q0=JSON.parse(JSON.stringify(draft["p"+id]||{o:sv.o==null?null:sv.o,h:sv.h==null?null:sv.h,a:sv.a==null?null:sv.a}));
   if(a==="pick"){if(q0.o===b.dataset.o){q0.o=null;q0.h=null;q0.a=null}else{if(q0.h!=null&&oc(q0.h,q0.a)!==b.dataset.o){q0.h=null;q0.a=null}q0.o=b.dataset.o}}
   else{var h0=q0.h==null?0:q0.h,a0=q0.a==null?0:q0.a,d=+b.dataset.d;if(b.dataset.s==="h")h0=Math.max(0,Math.min(20,h0+d));else a0=Math.max(0,Math.min(20,a0+d));q0.h=h0;q0.a=a0;q0.o=oc(h0,a0);flash={id:id,s:b.dataset.s,d:d}}
-  draft["p"+id]=q0;render();return}
+  draft["p"+id]=q0;paint(b,id);return}
  if(a==="savem"){var f=fixes.find(function(x){return x.id===id});if(f.ko<=Date.now())return alert("Kickoff has passed. This pick is locked.");
   var h=num(gv("ph-"+id)),aw=num(gv("pa-"+id)),o=draft[id]||(((mypred().m||{})[id]||{}).o);
   if(h!=null&&aw!=null&&!o)o=oc(h,aw);if(!o)return alert("Choose Home, Draw or Away first.");
@@ -350,7 +355,7 @@ document.addEventListener("click",function(e){
   var p2=JSON.parse(JSON.stringify(mypred()));p2.t=p2.t||{};p2.t[id]={w:gv("w-"+id).trim(),b:gv("b-"+id).trim()};
   pushPred(p2).then(function(){b.textContent="Saved ✓";setTimeout(render,900)}).catch(function(){alert("Couldn’t save. You may need contributor access to this page.")});return}
  if(!admin)return;
- if(a==="rstep"){var k1="r"+id,card=b.closest(".fm"),bs=card.querySelectorAll(".vs b"),rv=function(e){var t=e.textContent.trim();return /^\d+$/.test(t)?+t:null},d0=draft[k1]||{h:rv(bs[0]),a:rv(bs[1])},hh=d0.h==null?0:d0.h,aa=d0.a==null?0:d0.a,dd=+b.dataset.d;if(b.dataset.s==="h")hh=Math.max(0,Math.min(30,hh+dd));else aa=Math.max(0,Math.min(30,aa+dd));draft[k1]={h:hh,a:aa};flash={id:id,s:b.dataset.s,d:dd};render();return}
+ if(a==="rstep"){var k1="r"+id,card=b.closest(".fm"),bs=card.querySelectorAll(".vs b"),rv=function(e){var t=e.textContent.trim();return /^\d+$/.test(t)?+t:null},d0=draft[k1]||{h:rv(bs[0]),a:rv(bs[1])},hh=d0.h==null?0:d0.h,aa=d0.a==null?0:d0.a,dd=+b.dataset.d;if(b.dataset.s==="h")hh=Math.max(0,Math.min(30,hh+dd));else aa=Math.max(0,Math.min(30,aa+dd));draft[k1]={h:hh,a:aa};flash={id:id,s:b.dataset.s,d:dd};paint(b,id);return}
  if(a==="rcancel"){delete draft["r"+id];render();return}
  if(a==="rsave"){var d1=draft["r"+id];if(!d1||d1.h==null||d1.a==null)return alert("Set both scores first.");db.doc("fixtures/"+id).set(Object.assign(full(id),{hs:d1.h,as:d1.a}));delete draft["r"+id];render();return}
  if(a==="rclr"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to clear";return}db.doc("fixtures/"+id).set(Object.assign(full(id),{hs:null,as:null}));return}
