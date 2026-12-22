@@ -97,6 +97,9 @@ th:first-child,td:first-child,td.l,th.l{text-align:left}th{color:var(--mu);font-
 @media (max-width:700px){nav{order:3;flex-basis:100%}}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:16px 0 8px;padding:11px 16px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:8px;font:500 15px/1 system-ui,sans-serif}
 .gbtn:hover{background:#f6f7f8}
+.fm{background:linear-gradient(120deg,hsl(var(--h,210),22%,17%),#222 45%,#222 55%,hsl(var(--a,40),22%,17%));border:0}
+.tmc.sel{color:var(--tx)}
+.wp{background:none;border:0;color:var(--mu)}.wp b{background:#555;color:#fff;border-radius:99px;padding:1px 7px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -223,20 +226,21 @@ P.predictOld=function(){
   return fxCard(f,optBtns(f.id,cur,lock)+'<div class="row">Exact score: <input class="n" id="ph-'+f.id+'" value="'+(q.h==null?"":q.h)+'" inputmode="numeric"'+(lock?" disabled":"")+'> – <input class="n" id="pa-'+f.id+'" value="'+(q.a==null?"":q.a)+'" inputmode="numeric"'+(lock?" disabled":"")+'><button class="pri" data-act="savem" data-id="'+f.id+'"'+(lock?" disabled":"")+'>'+(lock?"Locked":"Save")+'</button></div>')}).join("")+'</div>':'<div class="empty">No open fixtures. None have been verified and added yet.</div>');
  return h}
 function fan(id){var c={H:0,D:0,A:0,n:0};Object.keys(preds).forEach(function(k){var q=preds[k].m&&preds[k].m[id];if(q&&q.o){c[q.o]++;c.n++}});return c}
+function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
 function pc(f,q,now){
  var dpx=draft['p'+f.id],dirty=!!dpx;q=dpx||q||{};var lock=f.ko<=now,done=f.hs!=null,o=q.o,dis=lock?' disabled':'',c=fan(f.id),tn=tname(f.tid),
  pp=function(k){return f.p?f.p[k.toLowerCase()]+'%':(c.n?Math.round(c[k]/c.n*100)+'%':'–')},
  lg=f.tid.indexOf('mls')===0?'MLS':tn.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,3).toUpperCase();
  function stp(s,v){function b(d,l){return '<button data-act="step" data-id="'+f.id+'" data-s="'+s+'" data-d="'+d+'" aria-label="'+l+'"'+dis+'>'+(d>0?'+':'−')+'</button>'}return '<div class="vs">'+b(1,'plus')+'<b'+fl(f.id,s)+'>'+(v==null?'?':v)+'</b>'+b(-1,'minus')+'</div>'}
  function tm(k,n){return '<button class="tmc '+(o===k?'sel':'')+'" data-act="pick" data-id="'+f.id+'" data-o="'+k+'"'+dis+'>'+badge(n)+'<span>'+esc(n)+'</span></button>'}
- function wp(k,l){return '<button class="wp '+(o===k?'sel':'')+'" data-act="pick" data-id="'+f.id+'" data-o="'+k+'"'+dis+'>'+l+' '+pp(k)+'</button>'}
+ function wp(k){return '<button class="wp" data-act="pick" data-id="'+f.id+'" data-o="'+k+'"'+dis+'><b>W</b> '+pp(k)+'</button>'}
  var foot='';
  if(done){var p=(o===oc(f.hs,f.as)?3:0)+(q.h===f.hs&&q.a===f.as?5:0);foot='<div class="res '+(p?'ok':'')+'">Final '+f.hs+' – '+f.as+(o?' · you earned <b>'+p+' pts</b>':' · no pick made')+'</div>'}
  else if(lock)foot='<div class="res">Locked: kickoff has passed. Waiting for the result.</div>';
  else if(dirty)foot='<div class="bt" style="justify-content:center"><button class="pri" data-act="psave" data-id="'+f.id+'">Save prediction</button><button data-act="pcancel" data-id="'+f.id+'">Cancel</button></div>';
  else if(o)foot='<div class="bt" style="justify-content:center"><span class="mu">Prediction saved \u2713</span><button data-act="clr" data-id="'+f.id+'">Clear pick</button></div>';
- else foot='<div class="bt" style="justify-content:center"><span class="mu">Pick a team, Draw, or set the score with + and \u2212</span></div>';
- return '<div class="fm"><div class="top">'+(lg==='MLS'?'<span class="lgi lgm" data-t="mls" role="img" aria-label="MLS"></span>':'<span class="lg">'+esc(lg)+'</span>')+'<span>'+esc(tn)+' • '+new Date(f.ko).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'</span>'+(lock||done?'<em>'+(done?'Full time':'Locked')+'</em>':cd(f))+'</div><div class="mid">'+tm('H',f.home)+stp('h',q.h)+stp('a',q.a)+tm('A',f.away)+'</div><div class="bt">'+wp('H','W')+wp('D','Draw')+wp('A','W')+'</div><div class="mu" style="text-align:center;margin-top:8px;font-size:12px">'+(f.p?'Win probability (est.)'+(c.n?' · '+c.n+' fan pick'+(c.n>1?'s':''):''):(c.n?c.n+' fan pick'+(c.n>1?'s':''):'No fan picks yet'))+'</div>'+foot+'</div>'}
+ else foot='<div class="bt" style="justify-content:center"><span class="mu">Tap a team, or set the score with + and \u2212</span></div>';
+ return '<div class="fm" style="--h:'+hue(f.home)+';--a:'+hue(f.away)+'"><div class="top">'+(lg==='MLS'?'<span class="lgi lgm" data-t="mls" role="img" aria-label="MLS"></span>':'<span class="lg">'+esc(lg)+'</span>')+'<span>'+lg+' • '+new Date(f.ko).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span>'+(lock||done?'<em>'+(done?'Full time':'Locked')+'</em>':cd(f))+'</div><div class="mid">'+tm('H',f.home)+stp('h',q.h)+stp('a',q.a)+tm('A',f.away)+'</div><div class="bt">'+wp('H')+'<span class="mu">Win probability</span>'+wp('A')+'</div>'+foot+'</div>'}
 function dayGroups(list,mp,now){var out='',last='';list.forEach(function(f){var d=new Date(f.ko).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});if(d!==last){out+='<h3 class="day">'+d+'</h3>';last=d}out+=(admin&&F.om==='1'?rc(f):pc(f,mp.m&&mp.m[f.id],now))});return out}
 function pcOld(f,q,now){
  q=q||{};var lock=f.ko<=now,done=f.hs!=null,o=q.o,dis=lock?' disabled':'',res='';
@@ -257,7 +261,7 @@ P.mine=function(){
  var h='<h2>My predictions</h2><div class="row" style="margin:0 0 12px"><select data-f="pt">'+tours.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===t.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select><input type="search" placeholder="Search team" data-f="q" value="'+esc(F.q||'')+'"><button data-act="chip" data-k="open" data-v="'+(F.open==='1'?'0':'1')+'" class="'+(F.open==='1'?'sel':'')+'">Open matches only</button></div>';
  if(admin)h+='<div class="row" style="margin:0 0 10px"><button data-act="chip" data-k="om" data-v="'+(F.om==="1"?"0":"1")+'" class="'+(F.om==="1"?"sel":"")+'">Owner mode: enter final results</button></div>'+(F.om==="1"?'<div class="note">Owner mode is on. + and \u2212 set the official final score and Save result updates points for everyone.</div>':'');
  h+=tCard(t);
- h+='<div class="card"><div class="stats"><span><b>'+made+'</b> / '+all.length+' picked</span><span><b>'+pts+'</b> pts earned</span></div><div class="prog"><i style="width:'+(all.length?Math.round(made/all.length*100):0)+'%"></i></div><p class="mu" style="margin:8px 0 0">Tap a team or Draw to pick the result. Use + and − to predict the exact score. Press Save prediction to keep a pick. Correct result 3 pts, exact score +5.</p>'+(t.probNote?'<p class="mu" style="margin:6px 0 0">Win probabilities: '+esc(t.probNote)+'</p>':'')+'</div>';
+ h+='<div class="card"><div class="stats"><span><b>'+made+'</b> / '+all.length+' picked</span><span><b>'+pts+'</b> pts earned</span></div><div class="prog"><i style="width:'+(all.length?Math.round(made/all.length*100):0)+'%"></i></div><p class="mu" style="margin:8px 0 0">Tap a team to pick a winner, or set equal scores for a draw. Use + and − to predict the exact score. Press Save prediction to keep a pick. Correct result 3 pts, exact score +5.</p>'+(t.probNote?'<p class="mu" style="margin:6px 0 0">Win probabilities: '+esc(t.probNote)+'</p>':'')+'</div>';
  if(mds.length)h+='<div class="chips">'+['all'].concat(mds).map(function(m){return '<button data-act="chip" data-k="md" data-v="'+esc(m)+'" class="'+((F.md||'all')===m?'sel':'')+'">'+(m==='all'?'All matchdays':esc(m))+'</button>'}).join('')+'</div>';
   h+=list.length?dayGroups(list,mp,now):'<div class="empty">'+(all.length?'No matches match these filters.':'No verified fixtures for this tournament yet.')+'</div>';
  if(admin)h+=ownerTools();return h}
@@ -324,11 +328,11 @@ document.addEventListener("click",function(e){
  if(a==="signin"){showPopup(true);return}
  if(a==="gsignin"){window.FW.signIn().catch(function(e){toast("Sign-in didn\u2019t finish: "+(e&&e.code?e.code.replace("auth/",""):"try again"))});return}
  if(a==="gsignout"){window.FW.signOut();return}
- if(a==="seed"){fetch("seed.json").then(function(r){return r.json()}).then(function(s){var jobs=[];Object.keys(s.tournaments).filter(function(k){return !tours.some(function(x){return x.id===k})}).forEach(function(k){jobs.push(db.doc("tournaments/"+k).set(s.tournaments[k]))});Object.keys(s.fixtures).filter(function(k){return !fixes.some(function(x){return x.id===k})}).forEach(function(k){jobs.push(db.doc("fixtures/"+k).set(s.fixtures[k]))});return Promise.all(jobs)}).then(function(){toast("Starter data loaded")}).catch(function(){toast("Couldn\u2019t load starter data. Check your database rules.")});return}
+ if(a==="seed"){fetch("seed.json").then(function(r){return r.json()}).then(function(s){var jobs=[];Object.keys(s.tournaments).filter(function(k){return !dbT[k]}).forEach(function(k){jobs.push(db.doc("tournaments/"+k).set(s.tournaments[k]))});Object.keys(s.fixtures).filter(function(k){return !dbF[k]}).forEach(function(k){jobs.push(db.doc("fixtures/"+k).set(s.fixtures[k]))});return Promise.all(jobs)}).then(function(){toast("Starter data loaded")}).catch(function(){toast("Couldn\u2019t load starter data. Check your database rules.")});return}
  if(a==="chip"){F[b.dataset.k]=b.dataset.v;render();return}
  if(a==="pstep"){var f2=fixes.find(function(x){return x.id===id});if(!f2||f2.ko<=Date.now())return;var k2="p"+id,m2=(mypred().m||{})[id]||{},dq=draft[k2]||{h:m2.h==null?null:m2.h,a:m2.a==null?null:m2.a},ph=dq.h==null?0:dq.h,pa=dq.a==null?0:dq.a,pd=+b.dataset.d;if(b.dataset.s==="h")ph=Math.max(0,Math.min(20,ph+pd));else pa=Math.max(0,Math.min(20,pa+pd));draft[k2]={h:ph,a:pa};flash={id:id,s:b.dataset.s,d:pd};render();return}
  if(a==="pcancel"){delete draft["p"+id];render();return}
- if(a==="psave"){var dq2=draft["p"+id],f3=fixes.find(function(x){return x.id===id});if(!dq2||!f3)return;if(f3.ko<=Date.now())return alert("Kickoff has passed. This pick is locked.");var p3=JSON.parse(JSON.stringify(mypred()));p3.m=p3.m||{};delete p3.m["undefined"];var oo=dq2.o||(dq2.h!=null?oc(dq2.h,dq2.a):null);if(oo)p3.m[id]={o:oo,h:dq2.h==null?null:dq2.h,a:dq2.a==null?null:dq2.a};else delete p3.m[id];delete draft["p"+id];pushPred(p3);toast("Prediction saved");render();return}
+ if(a==="psave"){var dq2=draft["p"+id],f3=fixes.find(function(x){return x.id===id});if(!dq2||!f3)return;if(!me.id){showPopup(true);return}if(f3.ko<=Date.now())return alert("Kickoff has passed. This pick is locked.");var p3=JSON.parse(JSON.stringify(mypred()));p3.m=p3.m||{};delete p3.m["undefined"];var oo=dq2.o||(dq2.h!=null?oc(dq2.h,dq2.a):null);if(oo)p3.m[id]={o:oo,h:dq2.h==null?null:dq2.h,a:dq2.a==null?null:dq2.a};else delete p3.m[id];delete draft["p"+id];pushPred(p3);toast("Prediction saved");render();return}
  if(a==="pick"||a==="step"||a==="clr"){
   var f0=fixes.find(function(x){return x.id===id});if(!f0)return;if(f0.ko<=Date.now())return alert("Kickoff has passed. This pick is locked.");
   if(a==="clr"){delete draft["p"+id];var pc0=JSON.parse(JSON.stringify(mypred()));pc0.m=pc0.m||{};delete pc0.m[id];pushPred(pc0);render();return}
@@ -348,24 +352,28 @@ document.addEventListener("click",function(e){
  if(!admin)return;
  if(a==="rstep"){var k1="r"+id,card=b.closest(".fm"),bs=card.querySelectorAll(".vs b"),rv=function(e){var t=e.textContent.trim();return /^\d+$/.test(t)?+t:null},d0=draft[k1]||{h:rv(bs[0]),a:rv(bs[1])},hh=d0.h==null?0:d0.h,aa=d0.a==null?0:d0.a,dd=+b.dataset.d;if(b.dataset.s==="h")hh=Math.max(0,Math.min(30,hh+dd));else aa=Math.max(0,Math.min(30,aa+dd));draft[k1]={h:hh,a:aa};flash={id:id,s:b.dataset.s,d:dd};render();return}
  if(a==="rcancel"){delete draft["r"+id];render();return}
- if(a==="rsave"){var d1=draft["r"+id];if(!d1||d1.h==null||d1.a==null)return alert("Set both scores first.");db.doc("fixtures/"+id).update({hs:d1.h,as:d1.a});delete draft["r"+id];render();return}
- if(a==="rclr"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to clear";return}db.doc("fixtures/"+id).update({hs:null,as:null});return}
+ if(a==="rsave"){var d1=draft["r"+id];if(!d1||d1.h==null||d1.a==null)return alert("Set both scores first.");db.doc("fixtures/"+id).set(Object.assign(full(id),{hs:d1.h,as:d1.a}));delete draft["r"+id];render();return}
+ if(a==="rclr"){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to clear";return}db.doc("fixtures/"+id).set(Object.assign(full(id),{hs:null,as:null}));return}
  if(a==="addfx"){var k=gv("af-k"),hm=gv("af-h").trim(),aw2=gv("af-a").trim();if(!k||!hm||!aw2)return alert("Teams and kickoff time are required.");
   db.collection("fixtures").add({tid:gv("af-t"),home:hm,away:aw2,g:gv("af-g").trim()||null,r:gv("af-r").trim()||null,md:gv("af-m").trim()||null,ko:new Date(k).getTime(),hs:null,as:null});return}
  if(a==="res"){var hs=num(gv("rh-"+id)),as=num(gv("ra-"+id));if(hs==null||as==null)return alert("Enter both scores.");db.doc("fixtures/"+id).update({hs:hs,as:as});return}
  if(a==="delfx"){if(confirm("Delete this fixture?"))db.doc("fixtures/"+id).delete();return}
- if(a==="tres"){db.doc("tournaments/"+id).update({winner:gv("tw-"+id).trim()||null,boot:gv("tb-"+id).trim()||null});return}
+ if(a==="tres"){db.doc("tournaments/"+id).set(Object.assign({},dbT[id]||seedT[id],{winner:gv("tw-"+id).trim()||null,boot:gv("tb-"+id).trim()||null}));return}
 });
+var seedT={},seedF={},dbT={},dbF={};
+function merge(a,b){var o={};[a,b].forEach(function(src){Object.keys(src).forEach(function(k){o[k]=Object.assign({},o[k],src[k])})});return Object.keys(o).map(function(k){o[k].id=k;return o[k]})}
+function build(){tours=merge(seedT,dbT);fixes=merge(seedF,dbF);soft()}
+function byId(s){var o={};s.docs.forEach(function(d){o[d.id]=d.data()});return o}
+function full(id){var o=Object.assign({},fixes.find(function(x){return x.id===id}));delete o.id;return o}
 async function init(){
- var timer=setTimeout(function(){if(!ready)soft()},10000);
+ try{var sd=await (await fetch("seed.json",{cache:"no-store"})).json();seedT=sd.tournaments;seedF=sd.fixtures;ready=true;build();route()}catch(e){}
  try{db=typeof claude!=="undefined"?await claude.use("db"):null;user=typeof claude!=="undefined"?await claude.use("user"):null}catch(e){db=null}
- clearTimeout(timer);
  try{if(user)me=await user.me()}catch(e){}
  if(!me.id)showPopup();renderPf();
  if(!db||!user){db=null;soft();return}
  uid=await user.id();admin=await user.canEdit();ready=true;
- db.collection("tournaments").onSnapshot(function(s){tours=s.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});soft()});
- db.collection("fixtures").onSnapshot(function(s){fixes=s.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});soft()});
+ db.collection("tournaments").onSnapshot(function(s){dbT=byId(s);build()});
+ db.collection("fixtures").onSnapshot(function(s){dbF=byId(s);build()});
  db.collection("preds").onSnapshot(function(s){var mine=preds[uid];preds={};s.docs.forEach(function(d){preds[d.id]=d.data()});if((dirty||wing)&&mine)preds[uid]=mine;
   user.profiles(Object.keys(preds).concat([uid])).then(function(ps){Object.keys(ps).forEach(function(k){names[k]=ps[k].name||"Player"});soft()}).catch(function(){});soft()});
  route()}
